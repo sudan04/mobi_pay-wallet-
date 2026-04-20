@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mobi_pay/features/auth/bloc/auth_bloc.dart';
 import 'package:mobi_pay/features/auth/screens/login_page.dart';
-import 'package:mobi_pay/screens/welcome_page.dart';
-
+import 'package:mobi_pay/features/home/screens/home_page.dart';
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -27,7 +26,7 @@ class _SplashPageState extends State<SplashPage> {
         if (state is AuthSuccess) {
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (_) => WelcomePage()),
+            MaterialPageRoute(builder: (_) => HomePage()),
           );
         }
 

@@ -8,7 +8,7 @@ class SignupFormState extends Equatable {
   final String phone;
   final String password;
   final String confirmPassword;
-  final String pin; 
+  final String pin;
 
   const SignupFormState({
     this.image,
@@ -42,11 +42,12 @@ class SignupFormState extends Equatable {
 
   @override
   List<Object?> get props => [
-        fullName,
-        email,
-        phone,
-        password,
-        confirmPassword,
-        pin,
-      ];
+    image,
+    fullName,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    pin,
+  ];
 }

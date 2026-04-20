@@ -1,3 +1,3 @@
 class UrlConstant {
-  static final String baseUrl = "http://192.168.18.96:8080";
+  static final String baseUrl = "http://10.92.254.148:8080";
 }

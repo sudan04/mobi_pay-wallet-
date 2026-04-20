@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobi_pay/features/auth/validators/signup_validators.dart';
 import 'package:mobi_pay/features/transaction/repository/transaction_repository.dart';
 import 'package:mobi_pay/local_storage/jwt_storage.dart';
 import 'package:mobi_pay/shared/widgets/custom_text_form_field.dart';
@@ -21,6 +22,7 @@ class _SendMoneyPageState extends State<SendMoneyPage> {
   final _repository = TransactionRepository(tokenStorage: JwtStorage());
 
   bool _isLoading = false;
+  final _formKey = GlobalKey<FormState>();
 
   double get enteredAmount =>
       double.tryParse(_amountController.text.trim()) ?? 0;
@@ -173,95 +175,103 @@ class _SendMoneyPageState extends State<SendMoneyPage> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// Balance Card
-            Container(
-              padding: const EdgeInsets.all(16),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.blue.shade50,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'AVAILABLE BALANCE',
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '\$${widget.availableBalance.toStringAsFixed(2)}',
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /// Balance Card
+              Container(
+                padding: const EdgeInsets.all(16),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'AVAILABLE BALANCE',
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '\$${widget.availableBalance.toStringAsFixed(2)}',
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            const SizedBox(height: 30),
+              const SizedBox(height: 30),
 
-            CustomTextFormField(
-              hintText: "9800000000",
-              controller: _phoneController,
-              labelText: "Recipient Phone Number",
-              keyboardType: TextInputType.phone,
-            ),
-
-            const SizedBox(height: 20),
-
-            CustomTextFormField(
-              hintText: "0.00",
-              controller: _amountController,
-              labelText: "Enter Amount",
-              prefixIcon: Icons.attach_money,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
+              CustomTextFormField(
+                hintText: "9800000000",
+                controller: _phoneController,
+                labelText: "Recipient Phone Number",
+                keyboardType: TextInputType.phone,
+                validator: SignupValidators.phone,
               ),
-              onChanged: (_) => setState(() {}),
-            ),
 
-            const SizedBox(height: 10),
+              const SizedBox(height: 20),
 
-            Wrap(
-              spacing: 8,
-              children: [20, 50, 100, 500].map((e) {
-                return OutlinedButton(
-                  onPressed: () => _setQuickAmount(e.toDouble()),
-                  child: Text("\$$e"),
-                );
-              }).toList(),
-            ),
-
-            const SizedBox(height: 30),
-
-            CustomTextFormField(
-              keyboardType: TextInputType.text,
-              hintText: "Description about transfer",
-              controller: _descriptionController,
-              labelText: "Enter description",
-              maxLine: 2,
-            ),
-
-            const SizedBox(height: 40),
-
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: enteredAmount > 0 && !_isLoading
-                    ? _showPinDialog
-                    : null,
-                child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text("Proceed"),
+              CustomTextFormField(
+                hintText: "0.00",
+                controller: _amountController,
+                labelText: "Enter Amount",
+                prefixIcon: Icons.attach_money,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                onChanged: (_) => setState(() {}),
               ),
-            ),
-          ],
+
+              const SizedBox(height: 10),
+
+              Wrap(
+                spacing: 8,
+                children: [20, 50, 100, 500].map((e) {
+                  return OutlinedButton(
+                    onPressed: () => _setQuickAmount(e.toDouble()),
+                    child: Text("\$$e"),
+                  );
+                }).toList(),
+              ),
+
+              const SizedBox(height: 30),
+
+              CustomTextFormField(
+                keyboardType: TextInputType.text,
+                hintText: "Description about transfer",
+                controller: _descriptionController,
+                labelText: "Enter description",
+                maxLine: 2,
+              ),
+
+              const SizedBox(height: 40),
+
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: enteredAmount > 0 && !_isLoading
+                      ? () {
+                          if (_formKey.currentState!.validate()) {
+                            _showPinDialog();
+                          }
+                        }
+                      : null,
+                  child: _isLoading
+                      ? const CircularProgressIndicator(color: Colors.white)
+                      : const Text("Proceed"),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

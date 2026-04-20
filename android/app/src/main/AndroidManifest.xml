@@ -6,7 +6,7 @@
     </intent>
 </queries>
     <application
-        android:label="mobi_pay"
+        android:label="MobiPay"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
